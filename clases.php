@@ -1,7 +1,8 @@
 <?php
 // Archivo: clases.php
+include "detalle.php";
 
-class Tarea {
+class Tarea implements Detalles{
     public $id;
     public $titulo;
     public $descripcion;
@@ -10,6 +11,10 @@ class Tarea {
     public $fechaCreacion;
     public $tipo;
 
+    public function obtenerDetallesEspecificos(){
+        $json = file_get_contents("tareas.json");
+    }
+
     public function __construct($datos) {
         foreach ($datos as $key => $value) {
             if (property_exists($this, $key)) {
@@ -17,6 +22,16 @@ class Tarea {
             }
         }
     }
+}
+
+class TareaDesarrollo extends Tarea {
+    public $lenguajeProgramacion;
+}
+class TareaDiseño extends Tarea {
+    public $herramientaDiseño;
+}
+class TareaTesting extends Tarea {
+    public $tipoTest;
 }
 
 class GestorTareas {
