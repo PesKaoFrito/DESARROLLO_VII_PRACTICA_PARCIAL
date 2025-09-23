@@ -63,7 +63,30 @@ if ($tareas === null) {
     $gestorTareas = new GestorTareas();
     $tareas = $gestorTareas->cargarTareas();
 }
+$estadosLegibles=['pendiente'=>'Pendiente',
+                 'en_progreso'=>'En Progreso',
+                 'completada'=>'Completada'];
 
+$prioridadesLegibles=[1=>'Alta',
+                      2=>'Media Alta',
+                      3=>'Media',
+                      4=>'Media baja',
+                      5=>'Baja'];
+
+$estado = $_GET['estado'] ?? '';
+$sort   = $_GET['sort']   ?? 'prioridad';             // 'prioridad' | 'estado'
+$dir    = $_GET['dir']    ?? 'asc';                   // 'asc' | 'desc'
+
+$allowedEstados = array_keys($estadosLegibles);
+$allowedSort    = ['prioridad','estado'];
+$allowedDir     = ['asc','desc'];
+
+if (!in_array($estado, $allowedEstados) && $estado !== '') $estado = '';
+if (!in_array($sort, $allowedSort)) $sort = 'prioridad';
+if (!in_array($dir, $allowedDir))   $dir  = 'asc';
+
+// 3) Pedir tareas ya filtradas y ordenadas
+//$tareas = $gestorTareas->listarTareas($estado, $sort, $dir);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -135,21 +158,42 @@ if ($tareas === null) {
             </div>
         </form>
 
-        <!-- Filtro por estado -->
-        <form action="index.php" method="GET" class="row g-3 mb-4 align-items-end">
-            <input type="hidden" name="action" value="filter">
-            <div class="col-auto">
-                <select name="filterEstado" class="form-select">
-                    <option value="">Todos los estados</option>
-                    <option value="pendiente" <?php echo $filterEstado == 'pendiente' ? 'selected' : ''; ?>>Pendiente</option>
-                    <option value="en_progreso" <?php echo $filterEstado == 'en_progreso' ? 'selected' : ''; ?>>En Progreso</option>
-                    <option value="completada" <?php echo $filterEstado == 'completada' ? 'selected' : ''; ?>>Completada</option>
-                </select>
-            </div>
-            <div class="col-auto">
-                <button type="submit" class="btn btn-primary">Filtrar</button>
-            </div>
-        </form>
+       <!-- Filtro por estado + orden -->
+<form action="index.php" method="GET" class="row g-3 mb-4 align-items-end">
+    <input type="hidden" name="action" value="listar">
+
+    <div class="col-auto">
+        <select name="filterEstado" class="form-select">
+            <option value="">Todos los estados</option>
+            <?php foreach ($estadosLegibles as $clave => $texto): ?>
+                <option value="<?php echo $clave; ?>"
+                    <?php echo ($filterEstado ?? '') === $clave ? 'selected' : ''; ?>>
+                    <?php echo $texto; ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <select name="sort" class="form-select">
+            <option value="prioridad" <?php echo (($_GET['sort'] ?? '') === 'prioridad') ? 'selected' : ''; ?>>Ordenar por Prioridad</option>
+            <option value="estado" <?php echo (($_GET['sort'] ?? '') === 'estado') ? 'selected' : ''; ?>>Ordenar por Estado</option>
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <select name="dir" class="form-select">
+            <option value="asc" <?php echo (($_GET['dir'] ?? '') === 'asc') ? 'selected' : ''; ?>>Ascendente</option>
+            <option value="desc" <?php echo (($_GET['dir'] ?? '') === 'desc') ? 'selected' : ''; ?>>Descendente</option>
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Aplicar</button>
+    </div>
+</form>
+
+
 
         <!-- Tabla de tareas -->
         <table class="table table-striped table-hover">
