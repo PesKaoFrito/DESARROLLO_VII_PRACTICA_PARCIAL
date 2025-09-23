@@ -32,6 +32,46 @@ class GestorTareas {
         
         return $this->tareas;
     }
+
+    public function agregarTarea($tituloTarea, $descripcionTarea, $prioridadTarea, $tipoTarea) {
+        $idTarea = count($this->tareas) + 1;
+        $fecha = date('Y-m-d');
+        $prioridad = 1;
+        $nuevaTarea = ', 
+        {
+            "id": "$idTarea",
+            "titulo": "$tituloTarea",
+            "descripcion": "$descripcionTarea",
+            "estado": "pendiente",
+            "prioridad": $prioridadTarea,
+            "fechaCreacion": "$fecha",
+            "tipo": "$tipoTarea"
+        }';
+    
+    }
+
+    public function eliminarTarea($id){
+
+    }
+
+    public function actualizarTarea($tarea){
+
+    }
+
+    public function actualizarEstadoTarea($id,$nuevoEstado){
+
+    }
+
+    public function buscarTareasPorEstado($estado){
+
+    }
+
+    public function listarTareas($filtroEstado = ""){
+        
+    }
+
+
+    
 }
 
 // Implementar:
