@@ -204,6 +204,12 @@ if (!in_array($dir, $allowedDir))   $dir  = 'asc';
                     <th><a href="index.php?action=sort&field=descripcion&direction=<?php echo $sortField == 'descripcion' && $sortDirection == 'ASC' ? 'DESC' : 'ASC'; ?>">Descripción <?php echo $sortField == 'descripcion' ? ($sortDirection == 'ASC' ? '▲' : '▼') : ''; ?></a></th>
                     <th><a href="index.php?action=sort&field=estado&direction=<?php echo $sortField == 'estado' && $sortDirection == 'ASC' ? 'DESC' : 'ASC'; ?>">Estado <?php echo $sortField == 'estado' ? ($sortDirection == 'ASC' ? '▲' : '▼') : ''; ?></a></th>
                     <th><a href="index.php?action=sort&field=prioridad&direction=<?php echo $sortField == 'prioridad' && $sortDirection == 'ASC' ? 'DESC' : 'ASC'; ?>">Prioridad <?php echo $sortField == 'prioridad' ? ($sortDirection == 'ASC' ? '▲' : '▼') : ''; ?></a></th>
+                    <th>Detalles Específicos</th> <!-- NUEVO -->
+                    <th>
+                    <a href="index.php?action=sort&field=tipo&direction=<?php echo $sortField=='tipo'&&$sortDirection=='ASC'?'DESC':'ASC'; ?>">
+                    Tipo <?php echo $sortField=='tipo'?($sortDirection=='ASC'?'▲':'▼'):''; ?>
+                    </a>
+                    </th>
                     <th><a href="index.php?action=sort&field=tipo&direction=<?php echo $sortField == 'tipo' && $sortDirection == 'ASC' ? 'DESC' : 'ASC'; ?>">Tipo <?php echo $sortField == 'tipo' ? ($sortDirection == 'ASC' ? '▲' : '▼') : ''; ?></a></th>
                     <th><a href="index.php?action=sort&field=fechaCreacion&direction=<?php echo $sortField == 'fechaCreacion' && $sortDirection == 'ASC' ? 'DESC' : 'ASC'; ?>">Fecha Creación <?php echo $sortField == 'fechaCreacion' ? ($sortDirection == 'ASC' ? '▲' : '▼') : ''; ?></a></th>
                     <th>Acciones</th>
@@ -215,9 +221,10 @@ if (!in_array($dir, $allowedDir))   $dir  = 'asc';
                         <td><?php echo $tarea->id; ?></td>
                         <td><?php echo $tarea->titulo; ?></td>
                         <td><?php echo $tarea->descripcion; ?></td>
-                        <td><?php echo $tarea->estado; ?></td>
-                        <td><?php echo $tarea->prioridad; ?></td>
-                        <td><?php echo $tarea->tipo; ?></td>
+                        <td><?php echo htmlspecialchars($estadosLegibles[$tarea->estado] ?? $tarea->estado); ?></td>
+                        <td><?php echo htmlspecialchars($prioridadesLegibles[$tarea->prioridad] ?? $tarea->prioridad); ?></td>
+                        <td><?php echo htmlspecialchars($tarea->obtenerDetallesEspecificos()); ?></td>
+                        <td><?php echo htmlspecialchars($tarea->tipo); ?></td>
                         <td><?php echo $tarea->fechaCreacion; ?></td>
                         <td>
                             <a href='index.php?action=edit&id=<?php echo $tarea->id; ?>' class='btn btn-sm btn-warning'><i class='fas fa-edit'></i></a>
